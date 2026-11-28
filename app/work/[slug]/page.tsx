@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { CheckList, NumberedCard } from "@/components/numbered-card";
@@ -30,7 +31,7 @@ const relatedServiceSlugs: Record<Project["category"], readonly string[]> = {
 function caseStudyFaqs(project: Project) {
   return [
     {
-      question: "What was Muhammad Taha’s role?",
+      question: "What was Muhammad Taha's role?",
       answer: project.role,
     },
     {
@@ -48,16 +49,10 @@ function caseStudyFaqs(project: Project) {
   ] as const;
 }
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
-
 export async function generateMetadata({ params }: CaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-
   if (!project) notFound();
-
   return createMetadata({
     title: `${project.title} — Case Study`,
     description: project.summary,
@@ -66,10 +61,9 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   });
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
+async function CaseStudyContent({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-
   if (!project) notFound();
 
   const faqs = caseStudyFaqs(project);
@@ -145,7 +139,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <SectionHeading eyebrow="03 / Workstreams" title="How the work" accent="was approached." description="Workstreams describe the areas contributed to the project. They are not a list of guarantees or an attribution model for every observed change." />
           {project.workstreams.length > 0 ? (
             <div className="mt-12 grid gap-5 md:grid-cols-2">
-              {project.workstreams.map((workstream, index) => <Reveal key={workstream} delay={(index % 2) * 0.06}><NumberedCard number={`0${index + 1}`} title={workstream} className="h-full border-white/80">Part of the agreed project scope. The exact responsibilities and acceptance checks should be confirmed in the written scope.</NumberedCard></Reveal>)}
+              {project.workstreams.map((workstream, index) => (
+                <Reveal key={workstream} delay={(index % 2) * 0.06}>
+                  <NumberedCard number={`0${index + 1}`} title={workstream} className="h-full border-white/80">
+                    Part of the agreed project scope. The exact responsibilities and acceptance checks should be confirmed in the written scope.
+                  </NumberedCard>
+                </Reveal>
+              ))}
             </div>
           ) : (
             <p className="mt-10 rounded-2xl border border-dashed border-teal-700/30 bg-white p-6 font-mono text-sm leading-7 text-teal-800">[FILL IN — real project workstreams]</p>
@@ -158,7 +158,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionHeading eyebrow="04 / Limits" title="What the evidence" accent="cannot prove." description="A useful case study states its boundaries. Other changes, seasonality, platform decisions and incomplete data can all affect an observed result." />
             <div className="rounded-[24px] border border-line bg-card p-6 sm:p-8">
-              {project.limits.length > 0 ? <CheckList items={project.limits} /> : <p className="font-mono text-sm leading-7 text-teal-800">[FILL IN — evidence limitations and measurement caveats]</p>}
+              {project.limits.length > 0 ? (
+                <CheckList items={project.limits} />
+              ) : (
+                <p className="font-mono text-sm leading-7 text-teal-800">[FILL IN — evidence limitations and measurement caveats]</p>
+              )}
             </div>
           </div>
         </Container>
@@ -175,7 +179,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <Container>
           <SectionHeading eyebrow="06 / Related services" title="Need similar work?" accent="Start with the problem." description="These services are relevant to the project discipline. They are a route to discuss scope, not a claim that every service was included in this case study." />
           <div className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {relatedServices.map((service, index) => <Reveal key={service.slug} delay={(index % 3) * 0.05}><ServiceCard service={service} compact /></Reveal>)}
+            {relatedServices.map((service, index) => (
+              <Reveal key={service.slug} delay={(index % 3) * 0.05}>
+                <ServiceCard service={service} compact />
+              </Reveal>
+            ))}
           </div>
         </Container>
       </Section>
@@ -187,5 +195,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         primary="Talk through the scope"
       />
     </>
+  );
+}
+
+export default function CaseStudyPage(props: CaseStudyPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <CaseStudyContent {...props} />
+    </Suspense>
   );
 }

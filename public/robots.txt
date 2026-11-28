@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Host
+Host: https://muhammad-taha.example
+
+# Sitemaps
+Sitemap: https://muhammad-taha.example/sitemap.xml

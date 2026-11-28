@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
+import { Suspense } from "react";
 import { Footer } from "@/components/footer";
 import { FloatingContact } from "@/components/floating-contact";
 import { Navbar } from "@/components/navbar";
@@ -55,10 +56,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
       <body className="min-h-screen bg-white text-ink antialiased">
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <Navbar />
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         <main id="main-content">{children}</main>
         <Footer />
-        <FloatingContact />
+        <Suspense fallback={null}>
+          <FloatingContact />
+        </Suspense>
         <JsonLd data={{ ...personSchema(), "@id": absoluteUrl("/about#person") }} />
       </body>
     </html>
