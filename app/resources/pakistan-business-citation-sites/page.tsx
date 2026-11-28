@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { CtaBand } from "@/components/cta-band";
+import { FaqAccordion } from "@/components/faq-accordion";
+import { NumberedCard } from "@/components/numbered-card";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Container, Section } from "@/components/ui/container";
+import { Icon } from "@/components/ui/icon";
+import { JsonLd } from "@/components/ui/json-ld";
+import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { citationGroups, unverifiedCitations } from "@/content/citations";
+import { createMetadata, faqSchema } from "@/lib/seo";
+
+export const metadata: Metadata = createMetadata({
+  title: "Pakistan Business Citation Sites",
+  description: "A 65-entry Pakistan business citation starter list covering core profiles, directories, industry platforms, trade associations and city chambers.",
+  path: "/resources/pakistan-business-citation-sites",
+});
+
+const resourceFaqs = [
+  { question: "Is every directory suitable for every business?", answer: "No. Audience, eligibility, operating model and maintenance requirements matter. A smaller set of accurate, relevant listings is more useful than a large set of neglected records." },
+  { question: "How many citations does a business need?", answer: "There is no universal quota. Start with eligible core profiles and relevant directories, then record what is live, pending or incorrect." },
+  { question: "Does free mean approved and indexed?", answer: "No. Free describes the advertised basic entry in the supplied source pack. Approval, indexing, ongoing availability and traffic are not promised." },
+  { question: "Should business details match exactly?", answer: "Keep the real business name, phone, website and public address consistent. Do not invent variations or publish a private home address to match a keyword." },
+  { question: "Can an online-only business use Google Business Profile?", answer: "Do not assume eligibility. Review Google's current operating-model rules; online-only businesses may need organic content instead of a profile." },
+  { question: "Should there be a separate listing for every city?", answer: "Only genuine eligible locations should have separate profiles. A service-area page does not justify an extra address or duplicate listing." },
+  { question: "Do more citations guarantee Maps or AI visibility?", answer: "No. Accurate listings can support business identification, but platforms control rankings, recommendations and display." },
+  { question: "Have the submission forms been tested?", answer: "No. This starter list is carried from the supplied review pack and has not been live-reverified for this build. Check the official platform before submitting or paying." },
+] as const;
+
+export default function CitationResourcePage() {
+  return (
+    <>
+      <PageHero eyebrow="Resource / Pakistan" title="Business citation sites" accent="for Pakistan." description="A structured starter list of 65 places to investigate — core profiles, directories, industry platforms, trade associations and city chambers.">
+        <ButtonLink href="#directory">Browse the list</ButtonLink>
+        <ButtonLink href="/services/local-seo" variant="outline">Discuss local SEO</ButtonLink>
+      </PageHero>
+      <div className="border-b border-amber-200 bg-amber-50"><Container className="py-6"><p className="flex gap-3 text-sm leading-7 text-amber-950"><span className="mt-1 font-bold" aria-hidden="true">!</span><span><strong>Verification status:</strong> entries and cost labels are carried from the supplied 24 November 2026 review pack. This build did not live-reverify every platform. Confirm the official URL, eligibility, fees and moderation rules before use.</span></p></Container></div>
+
+      <Section className="bg-white"><Container><div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20"><SectionHeading eyebrow="Start here" title="A citation is a fact." accent="Not a backlink trick." description="A local citation is a mention of a business's real name, address and phone, sometimes with a website, category and hours. A directory link is not automatically an editorial endorsement." /><div className="grid gap-4 sm:grid-cols-2">{["Eligible search and business profiles", "Relevant Pakistani directories", "Industry platforms where buyers already look", "Chambers or associations the business genuinely qualifies for"].map((item, index) => <NumberedCard key={item} number={`0${index + 1}`} title="Starting point">{item}</NumberedCard>)}</div></div></Container></Section>
+
+      <Section className="bg-mint-section"><Container><SectionHeading eyebrow="Where to start" title="Follow the audience." accent="Not the directory count." description="Different businesses need different first listings. Begin with the route that matches how a real customer discovers and evaluates the offer." /><div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{[
+        ["Local shops & services", "Check Google Business Profile eligibility, Bing Places, a maintained business page and a small number of relevant Pakistan directories."],
+        ["Agencies & B2B services", "Prioritise an accurate company identity, LinkedIn and relevant B2B directories such as Clutch, GoodFirms or Sortlist where eligible."],
+        ["Healthcare providers", "Review the platform rules for professional listings and appointments before using oladoc, Marham or another healthcare directory."],
+        ["Restaurants & accommodation", "Start with the actual ordering, booking and review platforms used by customers, then keep hours and contact details consistent."],
+        ["Manufacturers & exporters", "Look at genuine trade-association, chamber and export-directory eligibility rather than adding unrelated local listings."],
+        ["Property & automotive", "Use the category platforms where buyers expect listings, and verify dealer or agency requirements before paying."],
+      ].map(([title, description], index) => <article key={title} className="rounded-[22px] border border-white bg-white/75 p-7"><span className="font-mono text-xs text-teal-700">0{index + 1}</span><h3 className="mt-5 text-lg font-semibold text-ink">{title}</h3><p className="mt-3 text-sm leading-7 text-body">{description}</p></article>)}</div></Container></Section>
+
+      <Section id="directory" className="scroll-mt-6 bg-white"><Container><SectionHeading eyebrow="Directory / 65 entries" title="Compare the options." accent="Verify before use." description="Cost labels are planning prompts from the supplied source pack, not current quotes. Links below go to official starting points only where a reliable URL is included." />{citationGroups.map((group, groupIndex) => <div key={group.title} className="mt-14"><div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow text-teal-700">0{groupIndex + 1} / {group.entries.length} entries</p><h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">{group.title}</h2></div><p className="max-w-xl text-sm leading-7 text-body">{group.description}</p></div><div className="mt-6 overflow-x-auto rounded-[20px] border border-line focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600" role="region" aria-label={`${group.title} citation sites; scroll horizontally on small screens`} tabIndex={0}><table className="w-full min-w-[780px] border-collapse text-left"><caption className="sr-only">{group.title} citation sites with purpose, cost label, suitability and entry route.</caption><thead className="bg-card"><tr className="text-[10px] font-semibold uppercase tracking-[0.14em] text-body"><th scope="col" className="px-5 py-4">Platform</th><th scope="col" className="px-5 py-4">Purpose</th><th scope="col" className="px-5 py-4">Cost label</th><th scope="col" className="px-5 py-4">Suitable for</th><th scope="col" className="px-5 py-4">Entry route</th></tr></thead><tbody className="divide-y divide-line bg-white">{group.entries.map((entry) => <tr key={entry.name} className="align-top"><th scope="row" className="px-5 py-5 text-sm font-semibold text-ink">{entry.name}</th><td className="px-5 py-5 text-sm leading-6 text-body">{entry.purpose}</td><td className="px-5 py-5"><span className="inline-flex rounded-full bg-mint-50 px-3 py-1 text-xs font-semibold text-teal-800">{entry.cost}</span></td><td className="px-5 py-5 text-sm leading-6 text-body">{entry.suitable}</td><td className="px-5 py-5 text-sm">{entry.url ? <a href={entry.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-teal-700 hover:text-teal-900">Official starting point <Icon name="arrow" className="size-3.5" /></a> : <span className="text-body">Verify official URL</span>}</td></tr>)}</tbody></table></div></div>)}</Container></Section>
+
+      <Section className="bg-card"><Container><div className="grid gap-12 lg:grid-cols-2 lg:gap-20"><div><SectionHeading eyebrow="Submission process" title="One accurate record." accent="Then maintain it." /><ol className="mt-8 space-y-5">{["Prepare the real public business name, contact details and website.", "Search before submitting so you claim or correct an existing record instead of creating a duplicate.", "Check category, eligibility and whether the platform exposes an address that should remain private.", "Publish a useful profile with genuine information rather than keyword stuffing.", "Record live, pending, rejected and correction-required status, then review it over time."].map((step, index) => <li key={step} className="flex gap-4"><span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mint-100 font-mono text-xs font-semibold text-teal-800">0{index + 1}</span><p className="pt-1 text-sm leading-7 text-body">{step}</p></li>)}</ol></div><div className="rounded-[26px] border border-line bg-white p-7 sm:p-9"><p className="eyebrow text-teal-700"><span aria-hidden="true">✦</span> Cost context</p><h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-ink">Free, paid and membership are different commitments.</h2><p className="mt-5 text-sm leading-7 text-body">A free basic entry may still require moderation. A paid listing may add promotion without improving relevance. Membership directories depend on genuine eligibility. Commercial platforms may charge commissions or subscription fees.</p><p className="mt-5 text-sm leading-7 text-body">Do not pay for a listing until the audience, ownership, renewal terms and cancellation route are clear. More citations do not guarantee rankings; accurate information supports identification and contact.</p><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-900">Read Google&apos;s spam policies <Icon name="arrow" className="size-4" /></a></div></div></Container></Section>
+
+      <Section className="bg-white"><Container><div className="rounded-[26px] border border-amber-200 bg-amber-50 p-7 sm:p-10"><p className="eyebrow text-amber-800"><span aria-hidden="true">✦</span> Held separately / 8 unverified</p><h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-ink">Do not treat these as ready-to-use listings.</h2><p className="mt-4 max-w-3xl text-sm leading-7 text-body">The supplied review pack could not confirm the current state of these platforms during its research. Recheck ownership, availability, eligibility and costs from an independent official source.</p><ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{unverifiedCitations.map((name) => <li key={name} className="rounded-xl border border-amber-200 bg-white/70 px-4 py-3 text-sm font-medium text-amber-950">{name}</li>)}</ul></div></Container></Section>
+
+      <Section className="bg-white pt-0"><Container className="max-w-4xl"><SectionHeading eyebrow="Resource FAQs" title="Before you" accent="submit anything." /><div className="mt-10"><FaqAccordion items={resourceFaqs} /></div></Container></Section>
+      <JsonLd data={faqSchema(resourceFaqs)} />
+      <CtaBand title="Need a relevant citation plan?" description="A useful review starts with the real operating model, audience and current public records — not a promise to submit everywhere." primary="Discuss local SEO" />
+    </>
+  );
+}
