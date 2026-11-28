@@ -2,6 +2,8 @@ import type { SVGProps } from "react";
 
 type IconName = "phone" | "server" | "sparkles" | "search" | "answer" | "code" | "arrow" | "check" | "menu" | "close" | "chevron" | "map" | "shield" | "copy" | "chat" | "image" | "link" | "tool";
 
+export type { IconName };
+
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
     phone: <><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10 5.5h4M11 18.5h2" /></>,

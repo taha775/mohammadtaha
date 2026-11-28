@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -69,7 +70,17 @@ export function Navbar() {
     <header ref={navRef} className="absolute inset-x-0 top-0 z-50 pt-4 sm:pt-5">
       <div className="mx-auto w-[calc(100%-2rem)] max-w-[1200px] sm:w-[calc(100%-4rem)]">
         <nav aria-label="Main navigation" onClick={(event) => { if ((event.target as Element).closest("a")) { setMobileOpen(false); setOpenMenu(null); } }} className="relative flex min-h-[66px] items-center justify-between rounded-full border border-white/20 bg-teal-950/85 px-4 py-3 text-white shadow-[0_12px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-6">
-          <Link href="/" className="shrink-0 font-serif text-[1.65rem] italic leading-none tracking-[-0.02em] text-white">Muhammad Taha<span className="text-mint-200">.</span></Link>
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <Image
+              src="/images/portrait.png"
+              alt="Muhammad Taha"
+              width={36}
+              height={36}
+              className="rounded-full object-cover object-top ring-2 ring-mint-200/60"
+              priority
+            />
+            <span className="font-serif text-[1.65rem] italic leading-none tracking-[-0.02em] text-white">Muhammad Taha<span className="text-mint-200">.</span></span>
+          </Link>
           <div className="hidden items-center gap-1 lg:flex">
             {mainLinks.slice(0, 2).map((link) => <Link key={link.href} href={link.href} className={`nav-link ${isActive(link.href) ? "is-active" : ""}`}>{link.label}</Link>)}
             {dropdown("services", services)}
